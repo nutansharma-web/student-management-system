@@ -7,7 +7,15 @@ function App() {
   const [mobileNumber, setMobileNumber] = useState('');
   const [course, setCourse] = useState('');
   const [students, setStudents] = useState([]);
+  const [search, setSearch] = useState('');
   const [editId, setEditId] = useState(null);
+
+  const filteredStudents = students.filter((student) => {
+  return (
+    student.name.toLowerCase().includes(search.toLowerCase()) ||
+    student.course.toLowerCase().includes(search.toLowerCase())
+  );
+});
   useEffect(() => {
   fetch('http://localhost:5000/students')
     .then((res) => res.json())
@@ -195,7 +203,13 @@ const totalCourses = [...new Set(
     
 <div className="table-card">
   <h2>Registered Students</h2>
-
+<input
+  type="text"
+  className='search-input'
+  placeholder="Search by name or course..."
+  value={search}
+  onChange={(e) => setSearch(e.target.value)}
+/>
   <table>
     <thead>
       <tr>
@@ -209,7 +223,7 @@ const totalCourses = [...new Set(
     </thead>
 
     <tbody>
-      {students.map((student) => (
+      {filteredStudents.map((student) => (
         <tr key={student.id}>
           <td>{student.id}</td>
           <td>{student.name}</td>

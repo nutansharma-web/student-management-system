@@ -15,6 +15,7 @@ router.get('/', (req, res) => {
     res.send(result);
   });
 });
+
 router.post('/', (req, res) => {
   const { name, email, mobileNumber, course} = req.body;
   const sql = 'insert into students (name,email, mobileNumber,course) values(?,?,?,?)'
@@ -23,7 +24,7 @@ router.post('/', (req, res) => {
       console.log(err);
       return res.status(500).send('error saving student')
           }
-          res.send('student registered successfully!');
+         res.status(201).res.send('student registered successfully!');
   })
 });
 
@@ -61,6 +62,12 @@ router.put('/:id', (req, res) => {
       console.log(err);
       return res.status(500).send('Error updating student');
     }
+
+    if (result.affectedRows === 0) {
+      
+      return res.status(404).send('Student not found');
+    }
+    
 
     res.send('Student updated successfully!');
   });
