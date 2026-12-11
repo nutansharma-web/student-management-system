@@ -9,6 +9,8 @@ function App() {
   const [students, setStudents] = useState([]);
   const [search, setSearch] = useState('');
   const [editId, setEditId] = useState(null);
+  const [activePage, setActivePage] = useState('dashboard');
+  const [error, setError] = useState('');
 
   const filteredStudents = students.filter((student) => {
   return (
@@ -21,9 +23,12 @@ function App() {
     .then((res) => res.json())
     .then((data) => {
       setStudents(data);
+      setError('');
     })
     .catch((err) => {
       console.log('Error fetching students:', err);
+       setError('Unable to load students. Please try again.');
+
     });
 }, []);
 
@@ -136,17 +141,31 @@ const totalCourses = [...new Set(
     <h2>Student Portal</h2>
 
     <nav>
-      <p>Dashboard</p>
-      <p>Students</p>
-      <p>Add Student</p>
-    </nav>
+  <p 
+    className={activePage === 'dashboard' ? 'active' : ''}
+  onClick={() => setActivePage('dashboard')}>
+    Dashboard
+  </p>
+
+  <p className={activePage === 'students' ? 'active' : ''}
+   onClick={() => setActivePage('students')}>
+    Students
+  </p>
+
+  <p className={activePage === 'addStudent' ? 'active' : ''}
+   onClick={() => setActivePage('addStudent')}>
+    Add Student
+  </p>
+</nav>
   </aside>
 
   <main className="main-content">
 <div className='form-card'>
     <h1>Student Management System</h1>
+    
     <div className="stats-container">
-<div className="stat-card">
+
+  <div className="stat-card">
     <h3>Total Students</h3>
     <h2>{students.length}</h2>
   </div>
@@ -163,7 +182,10 @@ const totalCourses = [...new Set(
   </div>
 
 </div>
+    
 
+    
+      
       <h2>Student Registration Form</h2>
 
       <form onSubmit={handleSubmit}>
@@ -197,6 +219,8 @@ const totalCourses = [...new Set(
   {editId === null ? 'Register Student' : 'Update Student'}
 </button>
       </form>
+      
+    
       </div>
       
 
@@ -210,6 +234,7 @@ const totalCourses = [...new Set(
   value={search}
   onChange={(e) => setSearch(e.target.value)}
 />
+{error && <p className="error-message">{error}</p>}
   <table>
     <thead>
       <tr>
@@ -255,6 +280,7 @@ const totalCourses = [...new Set(
     </tbody>
   </table>
 </div>
+    
 
  
     

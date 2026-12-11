@@ -24,7 +24,7 @@ router.post('/', (req, res) => {
       console.log(err);
       return res.status(500).send('error saving student')
           }
-         res.status(201).res.send('student registered successfully!');
+         res.status(201).send('student registered successfully!');
   })
 });
 

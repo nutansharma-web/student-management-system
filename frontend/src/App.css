@@ -37,14 +37,20 @@ input {
 }
 
 .sidebar nav p {
-  padding: 14px;
+  padding: 10px;
   margin-bottom: 10px;
   border-radius: 8px;
   cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease;
 }
-
+.sidebar nav p.active {
+  background-color: #2563eb;
+  color: white;
+}
 .sidebar nav p:hover {
-  background: #3b82f6;
+  background: #dbeafe;
+color: #1e40af;
+
 }
 
 .main-content {
@@ -56,12 +62,15 @@ input {
   padding: 25px;
   margin-top: 25px;
   border-radius: 12px;
-  box-shadow: 0 2px 10px rgba(0,0, 0, 0.8);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.8);
 }
+
 .form-card h2 {
-  margin-bottom: 20px;
+  margin-top: 15px;
+  margin-bottom: 25px;
   color: #1e40af;
 }
+
 
 .form-card input {
   width: 100%;
@@ -108,42 +117,59 @@ input {
 }
 
 .table-card th {
-  background: #eff6ff;
-  color: #1e40af;
-  padding: 15px;
+  background:  #1e40af;;
+  color: white;
+  padding: 16px;
   font-size: 14px;
+  FONT-WEIGHT: 600
 }
 
 .table-card td {
-  padding: 15px;
+  padding: 16px;
   border-bottom: 1px solid #e5e7eb;
   font-size: 14px;
+  color: #334155;
+}
+.table-card tbody tr:nth-child(even) {
+  background: #f8faff;
 }
 
-.table-card tr:hover {
-  background: #f8fafc;
+.table-card tbody tr:hover {
+  background: #eff6ff;
+}
+.edit-btn,
+.delete-btn {
+  padding: 9px 16px;
+  border: none;
+  border-radius: 7px;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  margin-right: 8px;
 }
 
 .edit-btn {
-  padding: 8px 12px;
-  margin-right: 6px;
-  border: none;
-  border-radius: 6px;
-  color: white;
   background: #2563eb;
+}
+
+.delete-btn {
+  background: #dc2626;
 }
 
 .edit-btn:hover {
   background: #1e40af;
-}
-
-.delete-btn{
-  background: #dc2626;
+  transform: translateY(-2px);
 }
 
 .delete-btn:hover {
   background: #b91c1c;
+  transform: translateY(-2px);
 }
+
+
+
+  
 .stats-container {
   display: flex;
   gap: 20px;
@@ -157,7 +183,14 @@ input {
   flex: 1;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
   border-left: 4px solid #2563eb;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
 
 .stat-card h3 {
   color: #64748b;
@@ -184,4 +217,64 @@ input {
 .search-input:focus {
   border-color: #2563eb;
   box-shadow: 0 0 5px rgba(37, 99, 235, 0.3);
+}
+.main-content h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1e3a8a;
+  margin-bottom: 10px;
+}
+
+.error-message {
+  color: #dc2626;
+  background-color: #fee2e2;
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .dashboard {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    height: auto;
+  }
+
+  .main-content {
+    width: 100%;
+    padding: 15px;
+  }
+  .stats-container {
+  flex-direction: column;
+}
+
+.stat-card {
+  width: 100%;
+}
+.table-card {
+  overflow-x: hidden;
+}
+
+.table-card table {
+  width: 100%;
+  table-layout: fixed;
+  font-size: 10px;
+}
+
+.table-card th,
+.table-card td {
+  padding: 6px 3px;
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+.table-card button {
+  padding: 5px 6px;
+  font-size: 9px;
+  margin: 2px;
+  border-radius: 4px;
+}
 }
